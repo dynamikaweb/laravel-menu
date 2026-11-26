@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\URL;
 
 class MenuAssets
 {
+    public const PUBLIC_DIR = 'vendor/dynamikasolucoesweb/laravel-menu';
+
     public const FILES = [
         'adaptive' => ['css' => ['style.css'], 'js' => ['script.js']],
         'responsive' => ['css' => ['style.css'], 'js' => ['dlmenu.js', 'script.js']],
@@ -28,7 +30,7 @@ class MenuAssets
 
     public static function publishedPath(string $menu): string
     {
-        return public_path("vendor/dynamikasolucoesweb/{$menu}-menu");
+        return public_path(self::PUBLIC_DIR . "/{$menu}");
     }
 
     public function tags(string $menu): string
@@ -51,7 +53,7 @@ class MenuAssets
         $published = self::publishedPath($menu) . "/{$type}/{$file}";
 
         if (is_file($published)) {
-            return asset("vendor/dynamikasolucoesweb/{$menu}-menu/{$type}/{$file}") . '?v=' . filemtime($published);
+            return asset(self::PUBLIC_DIR . "/{$menu}/{$type}/{$file}") . '?v=' . filemtime($published);
         }
 
         $source = self::packagePath($menu, "{$type}/{$file}");

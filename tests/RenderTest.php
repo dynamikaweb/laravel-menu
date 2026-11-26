@@ -142,6 +142,26 @@ class RenderTest extends TestCase
         $this->assertSame(Blade::render("@adaptiveMenuAssets\n@responsiveMenuAssets"), $html);
     }
 
+    public function test_assets_publicados_ficam_em_uma_pasta_do_pacote_e_tem_prioridade(): void
+    {
+        $dir = public_path('vendor/dynamikasolucoesweb/laravel-menu/adaptive/css');
+        @mkdir($dir, 0777, true);
+        file_put_contents($dir . '/style.css', 'x');
+
+        try {
+            $html = Blade::render('@adaptiveMenuAssets');
+
+            $this->assertMatchesRegularExpression('#vendor/dynamikasolucoesweb/laravel-menu/adaptive/css/style\.css\?v=\d+#', $html);
+            $this->assertStringNotContainsString('adaptive-menu/assets/css', $html);
+        } finally {
+            @unlink($dir . '/style.css');
+            @rmdir($dir);
+            @rmdir(dirname($dir));
+            @rmdir(dirname($dir, 2));
+            @rmdir(dirname($dir, 3));
+        }
+    }
+
     public function test_rota_de_assets_serve_somente_arquivos_permitidos(): void
     {
         $this->get('/adaptive-menu/assets/css/style.css')->assertOk()->assertHeader('Content-Type', 'text/css; charset=UTF-8');

@@ -91,7 +91,9 @@ Por padrão os assets são servidos pelo pacote com `?v=` (data do arquivo) para
 $ php artisan vendor:publish --tag=menu-assets --force
 ```
 
-Tags disponíveis: `menu-assets`, `adaptive-menu-assets`, `responsive-menu-assets`, `menu-views`, `menu-config`. Ao publicar, a cópia em `public/vendor/dynamikasolucoesweb/{adaptive,responsive}-menu` passa a ser usada. **Republique depois de cada atualização do pacote**; uma boa forma é incluir a tag em `post-update-cmd` no `composer.json`.
+Tags disponíveis: `menu-assets`, `adaptive-menu-assets`, `responsive-menu-assets`, `menu-views`, `menu-config`. Ao publicar, a cópia em `public/vendor/dynamikasolucoesweb/laravel-menu/{adaptive,responsive}` passa a ser usada. **Republique depois de cada atualização do pacote**; uma boa forma é incluir a tag em `post-update-cmd` no `composer.json`.
+
+Quem vem dos pacotes antigos pode apagar `public/vendor/dynamikasolucoesweb/adaptive-menu` e `responsive-menu`: o pacote não usa mais essas pastas.
 
 Cache
 ------------
