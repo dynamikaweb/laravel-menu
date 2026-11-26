@@ -1,0 +1,50 @@
+{
+    "name": "dynamikasolucoesweb/laravel-menu",
+    "description": "Menus para Laravel: desktop adaptativo (mega menu) e mobile responsivo, com cache, assets versionados e acessibilidade.",
+    "type": "library",
+    "keywords": ["dynamika", "laravel", "menu", "mega-menu", "responsive"],
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Giordani da Silveira dos Santos",
+            "email": "giordani@dynamika.com.br"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "illuminate/contracts": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/view": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^10.5|^11.5"
+    },
+    "replace": {
+        "dynamikasolucoesweb/laravel-adaptive-menu": "self.version",
+        "dynamikasolucoesweb/laravel-responsive-menu": "self.version"
+    },
+    "autoload": {
+        "psr-4": {
+            "DynamikaSolucoesWeb\\Menu\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DynamikaSolucoesWeb\\Menu\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "DynamikaSolucoesWeb\\Menu\\MenuServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
